@@ -29,13 +29,15 @@ jobs:
     name: build+test (linux-x64)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
 
       - name: Cache cargo build artifacts
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Read PCL pin
         id: pcl
@@ -45,7 +47,7 @@ jobs:
 
       - name: Cache libPCL-pxi.a (keyed on PCL commit)
         id: pcl-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: pcl-ci
           key: pcl-${{ runner.os }}-${{ steps.pcl.outputs.sha }}
@@ -56,7 +58,7 @@ jobs:
 
       - name: Save libPCL-pxi.a cache (only after a successful build)
         if: steps.pcl-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: pcl-ci
           key: pcl-${{ runner.os }}-${{ steps.pcl.outputs.sha }}
@@ -101,7 +103,7 @@ jobs:
       # preserving stage/bin/... — the bundle-contract layout the consumer
       # (Astrometrical website repo) expects.
       - name: Upload unsigned module + repo artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mmm-pxm-linux-x64
           path: |
@@ -115,16 +117,18 @@ jobs:
     name: build+test (windows-x64)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install stable Rust (msvc)
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
 
       - name: Cache cargo build artifacts
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2.0.0
 
       - name: Read PCL pin
         id: pcl
@@ -135,7 +139,7 @@ jobs:
 
       - name: Cache PCL-pxi.lib (keyed on PCL commit)
         id: pcl-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: pcl-ci
           key: pcl-${{ runner.os }}-${{ steps.pcl.outputs.sha }}-${{ hashFiles('integration/pixinsight/ci/build-pcl-windows.ps1', 'integration/pixinsight/ci/win/PCL.vcxproj') }}
@@ -147,7 +151,7 @@ jobs:
 
       - name: Save PCL-pxi.lib cache (only after a successful build)
         if: steps.pcl-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: pcl-ci
           key: pcl-${{ runner.os }}-${{ steps.pcl.outputs.sha }}-${{ hashFiles('integration/pixinsight/ci/build-pcl-windows.ps1', 'integration/pixinsight/ci/win/PCL.vcxproj') }}
@@ -179,7 +183,7 @@ jobs:
       # Second upload root pins the least-common-ancestor at the workspace
       # root so stage/bin/... survives in the artifact (see the linux job).
       - name: Upload unsigned module artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mmm-pxm-windows-x64
           path: |
@@ -205,13 +209,15 @@ jobs:
           - arch: x64
             runner: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
 
       - name: Cache cargo build artifacts
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Read PCL pin
         id: pcl
@@ -223,7 +229,7 @@ jobs:
 
       - name: Cache libPCL-pxi.a (keyed on PCL commit)
         id: pcl-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: pcl-ci
           key: pcl-${{ runner.os }}-${{ matrix.arch }}-${{ steps.pcl.outputs.sha }}-${{ hashFiles('integration/pixinsight/ci/build-pcl-macos.sh') }}
@@ -234,7 +240,7 @@ jobs:
 
       - name: Save libPCL-pxi.a cache (only after a successful build)
         if: steps.pcl-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: pcl-ci
           key: pcl-${{ runner.os }}-${{ matrix.arch }}-${{ steps.pcl.outputs.sha }}-${{ hashFiles('integration/pixinsight/ci/build-pcl-macos.sh') }}
@@ -263,7 +269,7 @@ jobs:
       # Second upload root pins the least-common-ancestor at the workspace
       # root so stage/bin/... survives in the artifact (see the linux job).
       - name: Upload unsigned module artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mmm-pxm-macos-${{ matrix.arch }}
           path: |
